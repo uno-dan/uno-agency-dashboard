@@ -47,8 +47,8 @@ export default async function TimeTrackingPage() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="font-display text-2xl text-text-primary">Time Tracking</h1>
-        <p className="mt-0.5 text-xs text-muted">{monthLabel}</p>
+        <h1 className="font-heading font-bold text-2xl text-[#f0f0f0]">Time Tracking</h1>
+        <p className="mt-0.5 text-xs text-[#a0a0a0]">{monthLabel}</p>
       </div>
 
       {/* KPI tiles */}
@@ -73,30 +73,30 @@ export default async function TimeTrackingPage() {
 
       {/* By Client */}
       <div>
-        <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+        <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
           By Client
         </h2>
         <div className="space-y-3">
           {clientSummaries.length === 0 ? (
-            <p className="text-xs text-muted">No time logged this month.</p>
+            <p className="text-xs text-[#a0a0a0]">No time logged this month.</p>
           ) : (
             clientSummaries.map((client) => {
               const pct = totalHours > 0 ? (client.totalHours / totalHours) * 100 : 0;
               return (
                 <div
                   key={client.clientCode}
-                  className="rounded-lg border border-border bg-surface p-4"
+                  className="rounded-lg border border-[#222] bg-[#111] p-4"
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <p className="text-sm font-medium text-text-primary">{client.clientName}</p>
-                      <p className="mt-0.5 text-[10px] text-muted">{client.clientCode}</p>
+                      <p className="text-sm font-medium text-[#f0f0f0]">{client.clientName}</p>
+                      <p className="mt-0.5 text-[10px] text-[#a0a0a0]">{client.clientCode}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-medium text-text-primary">
+                      <p className="text-sm font-medium text-[#f0f0f0]">
                         {formatHours(client.totalHours)}h
                       </p>
-                      <p className="text-[10px] text-muted">{pct.toFixed(0)}% of total</p>
+                      <p className="text-[10px] text-[#a0a0a0]">{pct.toFixed(0)}% of total</p>
                     </div>
                   </div>
                   {/* Progress bar */}
@@ -125,31 +125,31 @@ export default async function TimeTrackingPage() {
 
       {/* By Team Member */}
       <div>
-        <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+        <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
           By Team Member
         </h2>
         <div className="grid grid-cols-3 gap-4">
           {memberSummaries.length === 0 ? (
-            <p className="text-xs text-muted col-span-3">No time logged this month.</p>
+            <p className="text-xs text-[#a0a0a0] col-span-3">No time logged this month.</p>
           ) : (
             memberSummaries.map((member) => {
               const colour = MEMBER_COLOURS[member.name] || "#6b7280";
               return (
                 <div
                   key={member.name}
-                  className="rounded-lg border border-border bg-surface p-4"
+                  className="rounded-lg border border-[#222] bg-[#111] p-4"
                 >
                   <div className="flex items-center gap-2 mb-3">
                     <span
                       className="h-2 w-2 rounded-full flex-shrink-0"
                       style={{ backgroundColor: colour }}
                     />
-                    <p className="text-sm font-medium text-text-primary">{member.name.split(" ")[0]}</p>
+                    <p className="text-sm font-medium text-[#f0f0f0]">{member.name.split(" ")[0]}</p>
                   </div>
-                  <p className="font-display text-2xl text-text-primary">
+                  <p className="font-heading font-bold text-2xl text-[#f0f0f0]">
                     {formatHours(member.hours)}h
                   </p>
-                  <p className="mt-1 text-[11px] text-muted">
+                  <p className="mt-1 text-[11px] text-[#a0a0a0]">
                     {member.clientCount} client{member.clientCount !== 1 ? "s" : ""}
                   </p>
                 </div>
@@ -164,17 +164,17 @@ export default async function TimeTrackingPage() {
             return (
               <div
                 key={tm.name}
-                className="rounded-lg border border-border bg-surface p-4 opacity-40"
+                className="rounded-lg border border-[#222] bg-[#111] p-4 opacity-40"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <span
                     className="h-2 w-2 rounded-full flex-shrink-0"
                     style={{ backgroundColor: colour }}
                   />
-                  <p className="text-sm font-medium text-text-primary">{tm.name.split(" ")[0]}</p>
+                  <p className="text-sm font-medium text-[#f0f0f0]">{tm.name.split(" ")[0]}</p>
                 </div>
-                <p className="font-display text-2xl text-text-primary">0h</p>
-                <p className="mt-1 text-[11px] text-muted">No time logged</p>
+                <p className="font-heading font-bold text-2xl text-[#f0f0f0]">0h</p>
+                <p className="mt-1 text-[11px] text-[#a0a0a0]">No time logged</p>
               </div>
             );
           })}
@@ -182,12 +182,12 @@ export default async function TimeTrackingPage() {
       </div>
 
       {/* Daily Hours chart */}
-      <div className="rounded-lg border border-border bg-surface p-5">
-        <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+      <div className="rounded-lg border border-[#222] bg-[#111] p-5">
+        <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
           Daily Hours
         </h2>
         {dailyData.length === 0 ? (
-          <p className="text-xs text-muted">No data yet.</p>
+          <p className="text-xs text-[#a0a0a0]">No data yet.</p>
         ) : (
           <TrendChart data={dailyData} colour="#f0b429" height={220} label="Hours" />
         )}

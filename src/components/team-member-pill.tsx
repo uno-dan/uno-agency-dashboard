@@ -11,12 +11,12 @@ export function TeamMemberPill({ name, hours }: TeamMemberPillProps) {
 
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium"
-      style={{ color: colour, backgroundColor: `${colour}18` }}
+      className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[12px] font-medium"
+      style={{ color: colour, backgroundColor: `${colour}15` }}
     >
       {firstName}
       {hours !== undefined && (
-        <span style={{ opacity: 0.7 }}>{hours.toFixed(1)}h</span>
+        <span style={{ opacity: 0.6 }}>{hours.toFixed(1)}h</span>
       )}
     </span>
   );

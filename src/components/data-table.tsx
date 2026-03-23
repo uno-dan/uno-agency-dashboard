@@ -28,11 +28,11 @@ export function DataTable<T extends Record<string, unknown>>({
   return (
     <Table>
       <TableHeader>
-        <TableRow className="border-border">
+        <TableRow className="border-[#222] hover:bg-transparent">
           {columns.map((col) => (
             <TableHead
               key={col.key}
-              className={`text-[10px] font-semibold uppercase tracking-wider text-muted ${col.className || ""}`}
+              className={`text-[11px] font-semibold uppercase tracking-wide text-[#555] ${col.className || ""}`}
             >
               {col.label}
             </TableHead>
@@ -42,15 +42,15 @@ export function DataTable<T extends Record<string, unknown>>({
       <TableBody>
         {data.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={columns.length} className="text-center text-muted text-xs py-8">
+            <TableCell colSpan={columns.length} className="text-center text-[#555] text-[13px] py-10">
               {emptyMessage}
             </TableCell>
           </TableRow>
         ) : (
           data.map((row, i) => (
-            <TableRow key={i} className="border-border">
+            <TableRow key={i} className="border-[#1a1a1a] hover:bg-white/[0.02]">
               {columns.map((col) => (
-                <TableCell key={col.key} className={`text-xs ${col.className || ""}`}>
+                <TableCell key={col.key} className={`text-[13px] text-[#a0a0a0] ${col.className || ""}`}>
                   {col.render ? col.render(row) : String(row[col.key] ?? "")}
                 </TableCell>
               ))}

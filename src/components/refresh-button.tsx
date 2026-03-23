@@ -22,7 +22,7 @@ export function RefreshButton() {
       size="sm"
       onClick={handleRefresh}
       disabled={loading}
-      className="text-xs text-muted border-border"
+      className="text-[13px] text-[#a0a0a0] border-[#222] bg-transparent hover:bg-white/[0.04] hover:text-[#f0f0f0]"
     >
       {loading ? "Refreshing..." : "Refresh"}
     </Button>

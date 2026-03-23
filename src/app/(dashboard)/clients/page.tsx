@@ -20,8 +20,8 @@ export default async function ClientsPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="font-display text-3xl text-text-primary">Clients</h1>
-        <p className="mt-1 text-xs text-muted">All active clients — this month&apos;s rate health</p>
+        <h1 className="font-heading font-bold text-3xl text-[#f0f0f0]">Clients</h1>
+        <p className="mt-1 text-xs text-[#a0a0a0]">All active clients — this month&apos;s rate health</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -37,15 +37,15 @@ export default async function ClientsPage() {
             <Link
               key={client.code}
               href={`/clients/${client.code.toLowerCase()}`}
-              className="group block rounded-lg border border-border bg-surface p-5 transition-colors hover:border-accent/40 hover:bg-surface/80"
+              className="group block rounded-lg border border-[#222] bg-[#111] p-5 transition-colors hover:border-accent/40 hover:bg-[#111]/80"
             >
               {/* Header */}
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="font-semibold text-text-primary group-hover:text-accent transition-colors">
+                  <p className="font-semibold text-[#f0f0f0] group-hover:text-accent transition-colors">
                     {client.name}
                   </p>
-                  <p className="mt-0.5 font-mono text-[10px] tracking-wider text-muted">
+                  <p className="mt-0.5 text-[10px] tracking-wider text-[#a0a0a0]">
                     {client.code}
                   </p>
                 </div>
@@ -56,20 +56,20 @@ export default async function ClientsPage() {
 
               {/* Retainer */}
               <div className="mt-4 flex items-baseline gap-1">
-                <span className="font-display text-2xl text-text-primary">
+                <span className="font-heading font-bold text-2xl text-[#f0f0f0]">
                   {retainer > 0 ? formatCurrency(retainer) : "—"}
                 </span>
                 {retainer > 0 && (
-                  <span className="text-[11px] text-muted">/mo</span>
+                  <span className="text-[11px] text-[#a0a0a0]">/mo</span>
                 )}
                 {retainer === 0 && (
-                  <span className="text-xs text-muted">Project-based</span>
+                  <span className="text-xs text-[#a0a0a0]">Project-based</span>
                 )}
               </div>
 
               {/* Hours this month */}
               {hours > 0 && (
-                <p className="mt-1 text-[11px] text-muted">
+                <p className="mt-1 text-[11px] text-[#a0a0a0]">
                   {hours.toFixed(1)}h logged this month
                 </p>
               )}
@@ -80,7 +80,7 @@ export default async function ClientsPage() {
                   {services.map((svc) => (
                     <span
                       key={svc}
-                      className="rounded-full bg-border px-2 py-0.5 text-[10px] font-medium text-muted"
+                      className="rounded-full bg-border px-2 py-0.5 text-[10px] font-medium text-[#a0a0a0]"
                     >
                       {svc}
                     </span>

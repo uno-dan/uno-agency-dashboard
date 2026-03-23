@@ -52,8 +52,8 @@ export default async function ProfitabilityPage() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="font-display text-2xl text-text-primary">Profitability</h1>
-        <p className="mt-0.5 text-xs text-muted">{monthLabel}</p>
+        <h1 className="font-heading font-bold text-2xl text-[#f0f0f0]">Profitability</h1>
+        <p className="mt-0.5 text-xs text-[#a0a0a0]">{monthLabel}</p>
       </div>
 
       {/* KPI tiles */}
@@ -100,26 +100,26 @@ export default async function ProfitabilityPage() {
 
       {/* Client Profitability */}
       <div>
-        <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+        <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
           Client Profitability
         </h2>
         <div className="space-y-3">
           {clientRows.length === 0 ? (
-            <p className="text-xs text-muted">No retainer clients found.</p>
+            <p className="text-xs text-[#a0a0a0]">No retainer clients found.</p>
           ) : (
             clientRows.map((client) => (
               <div
                 key={client.code}
-                className="rounded-lg border border-border bg-surface p-4"
+                className="rounded-lg border border-[#222] bg-[#111] p-4"
               >
                 <div className="flex items-start justify-between gap-4">
                   {/* Left: name + code */}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-medium text-text-primary">{client.name}</p>
-                      <span className="text-[10px] text-muted">{client.code}</span>
+                      <p className="text-sm font-medium text-[#f0f0f0]">{client.name}</p>
+                      <span className="text-[10px] text-[#a0a0a0]">{client.code}</span>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-muted">
+                    <p className="mt-0.5 text-[11px] text-[#a0a0a0]">
                       Retainer: {formatCurrency(client.retainer)}/mo
                     </p>
                   </div>
@@ -127,10 +127,10 @@ export default async function ProfitabilityPage() {
                   {/* Right: metrics */}
                   <div className="flex items-center gap-6 flex-shrink-0">
                     <div className="text-right">
-                      <p className="text-sm font-medium text-text-primary">
+                      <p className="text-sm font-medium text-[#f0f0f0]">
                         {formatHours(client.hours)}h
                       </p>
-                      <p className="text-[10px] text-muted">
+                      <p className="text-[10px] text-[#a0a0a0]">
                         {client.pctOfTotal.toFixed(0)}% of total
                       </p>
                     </div>
@@ -138,7 +138,7 @@ export default async function ProfitabilityPage() {
                       {client.effectiveRate !== null ? (
                         <RateBadge rate={client.effectiveRate} />
                       ) : (
-                        <span className="text-[10px] text-muted">No hours</span>
+                        <span className="text-[10px] text-[#a0a0a0]">No hours</span>
                       )}
                     </div>
                   </div>
@@ -162,7 +162,7 @@ export default async function ProfitabilityPage() {
         (s) => !activeRetainerClients.find((c) => c.code === s.clientCode)
       ).length > 0 && (
         <div>
-          <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+          <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
             Project / Non-Retainer Time
           </h2>
           <div className="space-y-3">
@@ -171,18 +171,18 @@ export default async function ProfitabilityPage() {
               .map((client) => (
                 <div
                   key={client.clientCode}
-                  className="rounded-lg border border-border bg-surface p-4"
+                  className="rounded-lg border border-[#222] bg-[#111] p-4"
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-text-primary">{client.clientName}</p>
-                      <p className="mt-0.5 text-[10px] text-muted">{client.clientCode} · No retainer</p>
+                      <p className="text-sm font-medium text-[#f0f0f0]">{client.clientName}</p>
+                      <p className="mt-0.5 text-[10px] text-[#a0a0a0]">{client.clientCode} · No retainer</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-medium text-text-primary">
+                      <p className="text-sm font-medium text-[#f0f0f0]">
                         {formatHours(client.totalHours)}h
                       </p>
-                      <p className="text-[10px] text-muted">
+                      <p className="text-[10px] text-[#a0a0a0]">
                         {totalHours > 0
                           ? ((client.totalHours / totalHours) * 100).toFixed(0)
                           : "0"}% of total

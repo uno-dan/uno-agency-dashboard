@@ -17,15 +17,15 @@ export async function SyncStatus() {
     : "No syncs yet";
 
   return (
-    <div className="space-y-1">
-      <p className="text-[10px] text-muted">Last sync: {lastSyncText}</p>
-      <div className="flex items-center gap-1.5">
+    <div className="space-y-1.5">
+      <p className="text-[11px] text-[#555]">Last sync: {lastSyncText}</p>
+      <div className="flex items-center gap-2">
         <div
           className={`h-1.5 w-1.5 rounded-full ${
             allHealthy ? "bg-positive" : "bg-negative"
           }`}
         />
-        <p className={`text-[10px] ${allHealthy ? "text-positive" : "text-negative"}`}>
+        <p className={`text-[11px] ${allHealthy ? "text-positive" : "text-negative"}`}>
           {allHealthy ? "All sources healthy" : "Sync errors detected"}
         </p>
       </div>

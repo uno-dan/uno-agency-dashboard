@@ -46,7 +46,7 @@ export default async function TasksPage() {
     <div className="space-y-8">
       {/* Header */}
       <div className="flex items-start justify-between">
-        <h1 className="font-display text-2xl text-text-primary">Tasks</h1>
+        <h1 className="font-heading font-bold text-2xl text-[#f0f0f0]">Tasks</h1>
       </div>
 
       {/* KPI tiles */}

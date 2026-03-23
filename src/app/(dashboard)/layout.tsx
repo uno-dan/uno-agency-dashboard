@@ -8,7 +8,7 @@ export default function DashboardLayout({
   return (
     <div className="min-h-screen">
       <Sidebar />
-      <main className="ml-[220px] min-h-screen max-w-[1400px] p-8">
+      <main className="ml-[240px] min-h-screen max-w-[1400px] px-10 py-8">
         {children}
       </main>
     </div>

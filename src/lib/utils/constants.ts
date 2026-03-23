@@ -5,9 +5,9 @@ export const TEAM_MEMBERS = [
 ] as const;
 
 export const MEMBER_COLOURS: Record<string, string> = {
-  "Dan Edwards": "#93c5fd",
-  "Ethan Prestidge": "#c4b5fd",
-  "Bailey Paties": "#f9a8d4",
+  "Dan Edwards": "#60a5fa",
+  "Ethan Prestidge": "#a78bfa",
+  "Bailey Paties": "#f472b6",
 };
 
 export const RATE_COLOURS: Record<string, string> = {

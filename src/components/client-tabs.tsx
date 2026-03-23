@@ -114,7 +114,7 @@ function InlineEdit({
   if (editing) {
     return (
       <span className="inline-flex items-center gap-1">
-        {prefix && <span className="text-xs text-muted">{prefix}</span>}
+        {prefix && <span className="text-xs text-[#a0a0a0]">{prefix}</span>}
         <Input
           ref={inputRef}
           type={type}
@@ -144,7 +144,7 @@ function InlineEdit({
     >
       <span>{prefix}{value}</span>
       <svg
-        className="h-3 w-3 text-muted opacity-0 group-hover:opacity-100 transition-opacity"
+        className="h-3 w-3 text-[#a0a0a0] opacity-0 group-hover:opacity-100 transition-opacity"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -217,12 +217,12 @@ export function ClientTabs({
 
   return (
     <Tabs defaultValue="overview">
-      <TabsList variant="line" className="mb-6 w-full justify-start gap-0 border-b border-border rounded-none pb-0 h-auto">
+      <TabsList variant="line" className="mb-6 w-full justify-start gap-0 border-b border-[#222] rounded-none pb-0 h-auto">
         {tabs.map((tab) => (
           <TabsTrigger
             key={tab.value}
             value={tab.value}
-            className="rounded-none border-b-2 border-transparent px-4 pb-2 text-sm font-medium text-muted transition-colors hover:text-text-primary data-[state=active]:border-accent data-[state=active]:text-text-primary"
+            className="rounded-none border-b-2 border-transparent px-4 pb-2 text-sm font-medium text-[#a0a0a0] transition-colors hover:text-[#f0f0f0] data-[state=active]:border-accent data-[state=active]:text-[#f0f0f0]"
           >
             {tab.label}
           </TabsTrigger>
@@ -234,16 +234,16 @@ export function ClientTabs({
 
         {/* Financials */}
         <section>
-          <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+          <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
             Financials
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {/* Retainer (inline edit) */}
-            <div className="rounded-lg border border-border bg-surface p-5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+            <div className="rounded-lg border border-[#222] bg-[#111] p-5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Monthly Retainer
               </p>
-              <div className="mt-2 font-display text-2xl text-text-primary">
+              <div className="mt-2 font-heading font-bold text-2xl text-[#f0f0f0]">
                 <InlineEdit
                   value={String(retainer)}
                   type="number"
@@ -254,7 +254,7 @@ export function ClientTabs({
                 />
               </div>
               {retainer === 0 && (
-                <p className="mt-1 text-[11px] text-muted">Project-based</p>
+                <p className="mt-1 text-[11px] text-[#a0a0a0]">Project-based</p>
               )}
             </div>
 
@@ -266,30 +266,30 @@ export function ClientTabs({
             />
 
             {/* Effective rate */}
-            <div className="rounded-lg border border-border bg-surface p-5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+            <div className="rounded-lg border border-[#222] bg-[#111] p-5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Effective Rate
               </p>
               <div className="mt-2">
                 {effectiveRate !== null ? (
                   <RateBadge rate={effectiveRate} />
                 ) : (
-                  <span className="font-display text-2xl text-muted">—</span>
+                  <span className="font-heading font-bold text-2xl text-[#a0a0a0]">—</span>
                 )}
               </div>
               {effectiveRate !== null && (
-                <p className="mt-1 text-[11px] text-muted">
+                <p className="mt-1 text-[11px] text-[#a0a0a0]">
                   {formatCurrency(retainer)} ÷ {formatHours(hours)}h
                 </p>
               )}
             </div>
 
             {/* Billing notes (inline edit) */}
-            <div className="rounded-lg border border-border bg-surface p-5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+            <div className="rounded-lg border border-[#222] bg-[#111] p-5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Billing Notes
               </p>
-              <div className="mt-2 text-sm text-text-primary">
+              <div className="mt-2 text-sm text-[#f0f0f0]">
                 <InlineEdit
                   value={client.billing_notes ?? ""}
                   onSave={async (val) => {
@@ -304,10 +304,10 @@ export function ClientTabs({
         {/* Projects */}
         {client.projects && client.projects.length > 0 && (
           <section>
-            <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+            <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
               Projects
             </h2>
-            <div className="rounded-lg border border-border bg-surface overflow-hidden">
+            <div className="rounded-lg border border-[#222] bg-[#111] overflow-hidden">
               <DataTable
                 columns={[
                   { key: "name", label: "Project" },
@@ -349,7 +349,7 @@ export function ClientTabs({
                     key: "status",
                     label: "Status",
                     render: (row) => (
-                      <span className="rounded-full bg-border px-2 py-0.5 text-[10px] font-medium text-muted capitalize">
+                      <span className="rounded-full bg-border px-2 py-0.5 text-[10px] font-medium text-[#a0a0a0] capitalize">
                         {String(row.status ?? "active")}
                       </span>
                     ),
@@ -364,7 +364,7 @@ export function ClientTabs({
         {/* Hours by team member */}
         {hoursSummary && Object.keys(hoursSummary.byMember).length > 0 && (
           <section>
-            <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+            <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
               Hours by Team Member
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -380,11 +380,11 @@ export function ClientTabs({
         {/* Daily hours trend */}
         {hoursTrend.length > 0 && (
           <section>
-            <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+            <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
               Daily Hours — This Month
             </h2>
-            <div className="rounded-lg border border-border bg-surface p-4">
-              <TrendChart data={hoursTrend} colour="#f0b429" label="Hours" />
+            <div className="rounded-lg border border-[#222] bg-[#111] p-4">
+              <TrendChart data={hoursTrend} colour="#ff5c1a" label="Hours" />
             </div>
           </section>
         )}
@@ -405,10 +405,10 @@ export function ClientTabs({
 
           {seoDaily.length > 0 && (
             <section>
-              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Clicks — Daily Trend
               </h2>
-              <div className="rounded-lg border border-border bg-surface p-4">
+              <div className="rounded-lg border border-[#222] bg-[#111] p-4">
                 <TrendChart data={seoDaily} colour="#34d399" label="Clicks" />
               </div>
             </section>
@@ -416,10 +416,10 @@ export function ClientTabs({
 
           {searchPerformance.topQueries.length > 0 && (
             <section>
-              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Top Queries
               </h2>
-              <div className="rounded-lg border border-border bg-surface overflow-hidden">
+              <div className="rounded-lg border border-[#222] bg-[#111] overflow-hidden">
                 <DataTable
                   columns={[
                     { key: "query", label: "Query" },
@@ -452,17 +452,17 @@ export function ClientTabs({
 
           {searchPerformance.topPages.length > 0 && (
             <section>
-              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Top Pages
               </h2>
-              <div className="rounded-lg border border-border bg-surface overflow-hidden">
+              <div className="rounded-lg border border-[#222] bg-[#111] overflow-hidden">
                 <DataTable
                   columns={[
                     {
                       key: "page",
                       label: "Page",
                       render: (row) => (
-                        <span className="max-w-xs truncate block text-xs font-mono text-muted">
+                        <span className="max-w-xs truncate block text-xs font-mono text-[#a0a0a0]">
                           {String(row.page ?? "")}
                         </span>
                       ),
@@ -505,10 +505,10 @@ export function ClientTabs({
 
           {analytics.daily.length > 0 && (
             <section>
-              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Sessions — Daily Trend
               </h2>
-              <div className="rounded-lg border border-border bg-surface p-4">
+              <div className="rounded-lg border border-[#222] bg-[#111] p-4">
                 <TrendChart data={analytics.daily} colour="#93c5fd" label="Sessions" />
               </div>
             </section>
@@ -516,10 +516,10 @@ export function ClientTabs({
 
           {analytics.byChannel.length > 0 && (
             <section>
-              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Channel Breakdown
               </h2>
-              <div className="rounded-lg border border-border bg-surface overflow-hidden">
+              <div className="rounded-lg border border-[#222] bg-[#111] overflow-hidden">
                 <DataTable
                   columns={[
                     { key: "channel", label: "Channel" },
@@ -566,10 +566,10 @@ export function ClientTabs({
 
           {leads.daily.length > 0 && (
             <section>
-              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Leads — Daily Trend
               </h2>
-              <div className="rounded-lg border border-border bg-surface p-4">
+              <div className="rounded-lg border border-[#222] bg-[#111] p-4">
                 <TrendChart data={leads.daily} colour="#f9a8d4" label="Leads" />
               </div>
             </section>
@@ -578,10 +578,10 @@ export function ClientTabs({
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {leads.byType.length > 0 && (
               <section>
-                <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                   By Type
                 </h2>
-                <div className="rounded-lg border border-border bg-surface overflow-hidden">
+                <div className="rounded-lg border border-[#222] bg-[#111] overflow-hidden">
                   <DataTable
                     columns={[
                       { key: "type", label: "Type" },
@@ -595,10 +595,10 @@ export function ClientTabs({
 
             {leads.bySource.length > 0 && (
               <section>
-                <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                   By Source
                 </h2>
-                <div className="rounded-lg border border-border bg-surface overflow-hidden">
+                <div className="rounded-lg border border-[#222] bg-[#111] overflow-hidden">
                   <DataTable
                     columns={[
                       { key: "source", label: "Source" },
@@ -639,10 +639,10 @@ export function ClientTabs({
 
           {ads.daily.length > 0 && (
             <section>
-              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Daily Spend
               </h2>
-              <div className="rounded-lg border border-border bg-surface p-4">
+              <div className="rounded-lg border border-[#222] bg-[#111] p-4">
                 <TrendChart data={ads.daily} colour="#f59e0b" label="Spend ($)" />
               </div>
             </section>
@@ -650,10 +650,10 @@ export function ClientTabs({
 
           {ads.campaigns.length > 0 && (
             <section>
-              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+              <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Campaigns
               </h2>
-              <div className="rounded-lg border border-border bg-surface overflow-hidden">
+              <div className="rounded-lg border border-[#222] bg-[#111] overflow-hidden">
                 <DataTable
                   columns={[
                     { key: "campaign_name", label: "Campaign" },

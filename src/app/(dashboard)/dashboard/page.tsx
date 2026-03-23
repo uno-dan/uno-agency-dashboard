@@ -99,8 +99,8 @@ export default async function DashboardPage() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="font-display text-2xl text-text-primary">Dashboard</h1>
-          <p className="mt-0.5 text-xs text-muted">{monthLabel}</p>
+          <h1 className="font-heading font-bold text-2xl text-[#f0f0f0]">Dashboard</h1>
+          <p className="mt-0.5 text-xs text-[#a0a0a0]">{monthLabel}</p>
         </div>
         <RefreshButton />
       </div>
@@ -135,12 +135,12 @@ export default async function DashboardPage() {
       {/* Main content */}
       <div className="grid grid-cols-[1fr_320px] gap-6">
         {/* Needs Attention */}
-        <div className="rounded-lg border border-border bg-surface p-5">
-          <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+        <div className="rounded-lg border border-[#222] bg-[#111] p-5">
+          <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
             Needs Attention
           </h2>
           {attentionItems.length === 0 ? (
-            <p className="text-xs text-muted">Everything looks good.</p>
+            <p className="text-xs text-[#a0a0a0]">Everything looks good.</p>
           ) : (
             <div className="divide-y divide-border">
               {attentionItems.map((item, i) => (
@@ -151,8 +151,8 @@ export default async function DashboardPage() {
         </div>
 
         {/* Activity */}
-        <div className="rounded-lg border border-border bg-surface p-5">
-          <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+        <div className="rounded-lg border border-[#222] bg-[#111] p-5">
+          <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
             Activity
           </h2>
           <div className="space-y-3">
@@ -161,29 +161,29 @@ export default async function DashboardPage() {
                 <span className="text-xs text-positive">
                   {runningTimers} timer{runningTimers !== 1 ? "s" : ""} running
                 </span>
-                <span className="text-[10px] text-muted">Live</span>
+                <span className="text-[10px] text-[#a0a0a0]">Live</span>
               </div>
             )}
             <div className="flex items-center justify-between">
-              <span className="text-xs text-muted">Today&apos;s hours</span>
-              <span className="text-xs font-medium text-text-primary">{formatHours(todayHours)}h</span>
+              <span className="text-xs text-[#a0a0a0]">Today&apos;s hours</span>
+              <span className="text-xs font-medium text-[#f0f0f0]">{formatHours(todayHours)}h</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-xs text-muted">Month to date</span>
-              <span className="text-xs font-medium text-text-primary">{formatHours(totalHours)}h</span>
+              <span className="text-xs text-[#a0a0a0]">Month to date</span>
+              <span className="text-xs font-medium text-[#f0f0f0]">{formatHours(totalHours)}h</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-xs text-muted">Active clients</span>
-              <span className="text-xs font-medium text-text-primary">{clientSummaries.length}</span>
+              <span className="text-xs text-[#a0a0a0]">Active clients</span>
+              <span className="text-xs font-medium text-[#f0f0f0]">{clientSummaries.length}</span>
             </div>
-            <div className="mt-4 border-t border-border pt-4">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+            <div className="mt-4 border-t border-[#222] pt-4">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
                 Top Clients This Month
               </p>
               {clientSummaries.slice(0, 5).map((c) => (
                 <div key={c.clientCode} className="flex items-center justify-between py-1">
-                  <span className="text-xs text-text-primary/80">{c.clientName}</span>
-                  <span className="text-xs text-muted">{formatHours(c.totalHours)}h</span>
+                  <span className="text-xs text-[#f0f0f0]/80">{c.clientName}</span>
+                  <span className="text-xs text-[#a0a0a0]">{formatHours(c.totalHours)}h</span>
                 </div>
               ))}
             </div>

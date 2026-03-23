@@ -48,13 +48,13 @@ export default async function ClientDetailPage({ params }: Props) {
 
   return (
     <div>
-      <div className="mb-8 border-b border-border pb-6">
+      <div className="mb-8 border-b border-[#222] pb-6">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs tracking-wider text-muted">
+          <span className="text-xs tracking-wider text-[#a0a0a0]">
             {client.code}
           </span>
           <span className="text-border">/</span>
-          <h1 className="font-display text-3xl text-text-primary">
+          <h1 className="font-heading font-bold text-3xl text-[#f0f0f0]">
             {client.name}
           </h1>
         </div>
@@ -63,7 +63,7 @@ export default async function ClientDetailPage({ params }: Props) {
             href={client.website_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-1 inline-block text-xs text-muted hover:text-accent transition-colors"
+            className="mt-1 inline-block text-xs text-[#a0a0a0] hover:text-accent transition-colors"
           >
             {client.website_url}
           </a>

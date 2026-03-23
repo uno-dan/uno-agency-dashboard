@@ -9,7 +9,25 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { DataTable } from "@/components/data-table";
-import { groupTasksByDueDate } from "@/lib/queries/tasks";
+function groupTasksByDueDate(tasks: TaskRow[]) {
+  const now = new Date();
+  const in14Days = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
+
+  const overdue: TaskRow[] = [];
+  const upcoming: TaskRow[] = [];
+  const later: TaskRow[] = [];
+  const noDueDate: TaskRow[] = [];
+
+  for (const task of tasks) {
+    if (!task.due_date) { noDueDate.push(task); continue; }
+    const due = new Date(task.due_date);
+    if (due < now) overdue.push(task);
+    else if (due <= in14Days) upcoming.push(task);
+    else later.push(task);
+  }
+
+  return { overdue, upcoming, later, noDueDate };
+}
 
 interface TaskRow {
   id: string;
@@ -37,7 +55,7 @@ function daysRemaining(dueDate: string): number {
 }
 
 function DaysCell({ dueDate }: { dueDate: string | null }) {
-  if (!dueDate) return <span className="text-muted">—</span>;
+  if (!dueDate) return <span className="text-[#a0a0a0]">—</span>;
   const days = daysRemaining(dueDate);
   if (days < 0) {
     return (
@@ -49,7 +67,7 @@ function DaysCell({ dueDate }: { dueDate: string | null }) {
   if (days === 0) {
     return <span className="text-warning font-medium">Today</span>;
   }
-  return <span className="text-text-primary/70">in {days}d</span>;
+  return <span className="text-[#f0f0f0]/70">in {days}d</span>;
 }
 
 const ALL = "all";
@@ -63,7 +81,7 @@ const columns = [
     render: (row: TaskRecord) => {
       const clients = row.clients as { name: string; code: string } | null;
       return (
-        <span className="text-muted">
+        <span className="text-[#a0a0a0]">
           {clients?.name || "—"}
         </span>
       );
@@ -73,21 +91,21 @@ const columns = [
     key: "name",
     label: "Task",
     render: (row: TaskRecord) => (
-      <span className="font-medium text-text-primary">{String(row.name || "")}</span>
+      <span className="font-medium text-[#f0f0f0]">{String(row.name || "")}</span>
     ),
   },
   {
     key: "assignee",
     label: "Assignee",
     render: (row: TaskRecord) => (
-      <span className="text-muted">{String(row.assignee || "—")}</span>
+      <span className="text-[#a0a0a0]">{String(row.assignee || "—")}</span>
     ),
   },
   {
     key: "status",
     label: "Status",
     render: (row: TaskRecord) => (
-      <span className="rounded-full bg-border px-2 py-0.5 text-[10px] uppercase tracking-wider text-muted">
+      <span className="rounded-full bg-border px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#a0a0a0]">
         {String(row.status || "—")}
       </span>
     ),
@@ -98,11 +116,11 @@ const columns = [
     render: (row: TaskRecord) => {
       const due = row.due_date as string | null;
       return due ? (
-        <span className="text-muted">
+        <span className="text-[#a0a0a0]">
           {new Date(due).toLocaleDateString("en-AU", { day: "numeric", month: "short" })}
         </span>
       ) : (
-        <span className="text-muted">—</span>
+        <span className="text-[#a0a0a0]">—</span>
       );
     },
   },
@@ -133,9 +151,7 @@ export function TasksView({
     });
   }, [tasks, clientFilter, assigneeFilter, statusFilter]);
 
-  const { overdue, upcoming, later, noDueDate } = groupTasksByDueDate(
-    filtered as Array<Record<string, unknown>>
-  );
+  const { overdue, upcoming, later, noDueDate } = groupTasksByDueDate(filtered);
 
   function SectionTable({
     title,
@@ -145,9 +161,9 @@ export function TasksView({
     data: Array<Record<string, unknown>>;
   }) {
     return (
-      <div className="rounded-lg border border-border bg-surface">
-        <div className="border-b border-border px-4 py-3">
-          <h3 className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+      <div className="rounded-lg border border-[#222] bg-[#111]">
+        <div className="border-b border-[#222] px-4 py-3">
+          <h3 className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a0a0a0]">
             {title}
           </h3>
         </div>
@@ -165,7 +181,7 @@ export function TasksView({
       {/* Filters */}
       <div className="flex items-center gap-3">
         <Select value={clientFilter} onValueChange={setClientFilter}>
-          <SelectTrigger className="w-[160px] text-xs border-border bg-surface">
+          <SelectTrigger className="w-[160px] text-xs border-[#222] bg-[#111]">
             <SelectValue placeholder="All clients" />
           </SelectTrigger>
           <SelectContent>
@@ -177,7 +193,7 @@ export function TasksView({
         </Select>
 
         <Select value={assigneeFilter} onValueChange={setAssigneeFilter}>
-          <SelectTrigger className="w-[160px] text-xs border-border bg-surface">
+          <SelectTrigger className="w-[160px] text-xs border-[#222] bg-[#111]">
             <SelectValue placeholder="All assignees" />
           </SelectTrigger>
           <SelectContent>
@@ -189,7 +205,7 @@ export function TasksView({
         </Select>
 
         <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="w-[160px] text-xs border-border bg-surface">
+          <SelectTrigger className="w-[160px] text-xs border-[#222] bg-[#111]">
             <SelectValue placeholder="All statuses" />
           </SelectTrigger>
           <SelectContent>
@@ -202,7 +218,7 @@ export function TasksView({
 
         {(clientFilter !== ALL || assigneeFilter !== ALL || statusFilter !== ALL) && (
           <button
-            className="text-xs text-muted underline underline-offset-2 hover:text-text-primary"
+            className="text-xs text-[#a0a0a0] underline underline-offset-2 hover:text-[#f0f0f0]"
             onClick={() => {
               setClientFilter(ALL);
               setAssigneeFilter(ALL);

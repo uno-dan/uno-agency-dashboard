@@ -17,14 +17,14 @@ export function RateBadge({ rate }: RateBadgeProps) {
 
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+      className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide"
       style={{ color: colour, backgroundColor: `${colour}15` }}
     >
       <span
         className="h-1.5 w-1.5 rounded-full"
         style={{ backgroundColor: colour }}
       />
-      ${Math.round(rate)}/hr · {labels[quality]}
+      ${Math.round(rate)}/hr &middot; {labels[quality]}
     </span>
   );
 }
