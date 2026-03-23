@@ -1,0 +1,24 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/clickup",
+      "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/gsc",
+      "schedule": "0 20 * * *"
+    },
+    {
+      "path": "/api/cron/ga4",
+      "schedule": "0 20 * * *"
+    },
+    {
+      "path": "/api/cron/google-ads",
+      "schedule": "0 20 * * *"
+    },
+    {
+      "path": "/api/cron/whatconverts",
+      "schedule": "0 20 * * *"
+    }
+  ]
+}
