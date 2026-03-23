@@ -3,11 +3,14 @@ import { createServiceClient } from "@/lib/supabase/server";
 import { getLookbackRange } from "@/lib/utils/dates";
 
 function getAuthClient() {
-  const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON!);
-  return new google.auth.GoogleAuth({
-    credentials,
-    scopes: ["https://www.googleapis.com/auth/webmasters.readonly"],
+  const oauth2Client = new google.auth.OAuth2(
+    process.env.GOOGLE_ADS_CLIENT_ID,
+    process.env.GOOGLE_ADS_CLIENT_SECRET
+  );
+  oauth2Client.setCredentials({
+    refresh_token: process.env.GSC_REFRESH_TOKEN,
   });
+  return oauth2Client;
 }
 
 export async function syncGSC() {

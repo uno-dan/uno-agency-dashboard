@@ -1,15 +1,22 @@
-import { BetaAnalyticsDataClient } from "@google-analytics/data";
+import { google } from "googleapis";
 import { createServiceClient } from "@/lib/supabase/server";
 import { getLookbackRange } from "@/lib/utils/dates";
 
-function getClient() {
-  const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON!);
-  return new BetaAnalyticsDataClient({ credentials });
+function getAuthClient() {
+  const oauth2Client = new google.auth.OAuth2(
+    process.env.GOOGLE_ADS_CLIENT_ID,
+    process.env.GOOGLE_ADS_CLIENT_SECRET
+  );
+  oauth2Client.setCredentials({
+    refresh_token: process.env.GA4_REFRESH_TOKEN,
+  });
+  return oauth2Client;
 }
 
 export async function syncGA4() {
   const supabase = createServiceClient();
-  const analyticsClient = getClient();
+  const auth = getAuthClient();
+  const analyticsdata = google.analyticsdata({ version: "v1beta", auth });
 
   const { data: clients } = await supabase
     .from("clients")
@@ -21,20 +28,22 @@ export async function syncGA4() {
 
   for (const client of clients || []) {
     try {
-      const [response] = await analyticsClient.runReport({
+      const res = await analyticsdata.properties.runReport({
         property: `properties/${client.ga4_property_id}`,
-        dateRanges: [{ startDate: start, endDate: end }],
-        dimensions: [{ name: "date" }, { name: "sessionDefaultChannelGroup" }],
-        metrics: [
-          { name: "sessions" },
-          { name: "totalUsers" },
-          { name: "newUsers" },
-          { name: "conversions" },
-          { name: "bounceRate" },
-        ],
+        requestBody: {
+          dateRanges: [{ startDate: start, endDate: end }],
+          dimensions: [{ name: "date" }, { name: "sessionDefaultChannelGroup" }],
+          metrics: [
+            { name: "sessions" },
+            { name: "totalUsers" },
+            { name: "newUsers" },
+            { name: "conversions" },
+            { name: "bounceRate" },
+          ],
+        },
       });
 
-      for (const row of response.rows || []) {
+      for (const row of res.data.rows || []) {
         const date = row.dimensionValues?.[0]?.value || "";
         const channel = row.dimensionValues?.[1]?.value || "Unknown";
         const formattedDate = `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}`;
