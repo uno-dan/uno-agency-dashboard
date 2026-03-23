@@ -5,6 +5,22 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Agency design tokens */
+  --color-bg: #0d0f14;
+  --color-surface: #161b24;
+  --color-border-agency: #1f2733;
+  --color-text-primary: #e8eaf0;
+  --color-muted-agency: #5a6478;
+  --color-accent-agency: #f0b429;
+  --color-positive: #34d399;
+  --color-negative: #ef4444;
+  --color-warning: #f59e0b;
+  --color-dan: #93c5fd;
+  --color-ethan: #c4b5fd;
+  --color-bailey: #f9a8d4;
+  --font-display: "DM Serif Display", serif;
+  --font-mono-agency: "IBM Plex Mono", monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
